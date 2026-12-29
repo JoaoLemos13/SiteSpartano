@@ -360,44 +360,7 @@
 })();
 
 
-// assets/js/catalogo.js
-document.addEventListener('DOMContentLoaded', function() {
-  
-  // Adiciona evento de toggle em TODOS os botões "Adicionar" automaticamente
-  const addButtons = document.querySelectorAll('.product-actions .btn-primary');
-  
-  addButtons.forEach(button => {
-    button.addEventListener('click', function(e) {
-      e.preventDefault(); // impede o link por padrão
-      
-      const card = this.closest('.product-card');
-      const listMkt = card.querySelector('.listMkt');
-      const allLists = document.querySelectorAll('.listMkt.active');
-      
-      // Fecha outras listas abertas
-      allLists.forEach(otherList => {
-        if (otherList !== listMkt) {
-          otherList.classList.remove('active');
-          const otherBtn = otherList.closest('.product-card').querySelector('.btn-primary');
-          if (otherBtn) otherBtn.innerHTML = 'Comprar';
-        }
-      });
-      
-      // Toggle da lista atual
-      if (listMkt) {
-        listMkt.classList.toggle('active');
-        
-        if (listMkt.classList.contains('active')) {
-          this.innerHTML = 'Fechar';
-        } else {
-          this.innerHTML = 'Comprar';
-        }
-      }
-      
-      // Mantém a funcionalidade do href (vai para cotacao.html#itens)
-     //// setTimeout(() => {
-   //     window.location.href = this.getAttribute('href');
-    //  }, 200); // delay curto para ver a animação
-    });
-  });
-});
+// Os botoes 'Comprar' do catalogo agora sao links diretos para o formulario
+// de cotacao (/cotacao-pj/pages/cotacao.html?add=<item>), que ja marca a
+// quantidade do item. O antigo toggle de marketplaces foi removido; as listas
+// .listMkt seguem no HTML, apenas ocultas (CSS: .listMkt{display:none}).

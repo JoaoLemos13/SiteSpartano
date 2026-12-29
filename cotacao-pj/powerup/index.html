@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Spartano Power-Up</title>
+  </head>
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XZJR5C04BC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-XZJR5C04BC');
+</script>
+  <body>
+    <script src="https://p.trellocdn.com/power-up.min.js"></script>
+    <script>
+      var Promise = TrelloPowerUp.Promise;
+
+      // Aqui você registra as capacidades do seu Power-Up
+      TrelloPowerUp.initialize({
+        'card-buttons': function(t, options) {
+          return [{
+            icon: 'https://cotacao-pj-acessorio.onrender.com/assets/icon.png', // opcional
+            text: 'Spartano',
+            callback: function(t) {
+              // Exemplo simples: só mostra um alert
+              return t.alert({ message: 'Power-Up carregado!' });
+            }
+          }];
+        }
+      });
+    </script>
+  </body>
+</html>

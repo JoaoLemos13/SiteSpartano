@@ -71,19 +71,19 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="./imgs/faviconSpartano.png" />
   <script defer src="./js/menuMobile.js"></script>
 
 </head>
 
 <body>
-    <!-- Header -->
+  <!-- Header -->
   <header class="header">
     <div class="container">
       <div class="header-content">
         <div class="logo">
-          <a href="index.html">
+          <a href="index.html" aria-label="Spartano — página inicial">
             <img src="./imgs/spartano_suplementos.png" alt="Spartano" class="logo-img">
           </a>
         </div>
@@ -93,9 +93,9 @@
             <li><a href="index.html">Início</a></li>
             <li><a href="./pages/catalogo.html">Catálogo</a></li>
             <li><a href="#quemSomosNos">Sobre nós</a></li>
+            <li><a href="#diferenciais">Atacado</a></li>
             <li><a href="#contato">Contato</a></li>
-            <li><a href="#politcTrocaDev">politicas de troca</a></li>
-            <li><a href="https://cotacao-pj-acessorio.onrender.com">Cotação PJ </a></li>
+            <li><a class="nav-cta" href="https://cotacao-pj-acessorio.onrender.com">Cotação PJ</a></li>
           </ul>
         </nav>
 
@@ -107,293 +107,480 @@
   </header>
 
   <main>
-    <!-- Hero -->
-    <section class="hero-home">
-      <div class="hero-bg">
-        <div class="floating-elements">
-          <div class="floating-element"></div>
-          <div class="floating-element"></div>
-          <div class="floating-element"></div>
-        </div>
-      </div>
+    <!-- ================= HERO (scrollytelling) ================= -->
+    <section class="hero hero-scroll" id="heroScroll">
+      <div class="hero-sticky">
+        <div class="hero-grid-bg" aria-hidden="true"></div>
+        <div class="container hero-stage">
 
-      <div class="container">
-        <div class="hero-grid">
-          <div class="hero-left">
-            <div class="badge">Atacado • Pedido mínimo R$ 100</div>
+          <!-- COPY -->
+          <div class="hero-copy" id="heroCopy">
+            <span class="badge"><span class="dot"></span> Atacado B2B • Pedido mínimo R$ 100</span>
 
             <h1 class="hero-title">
-              Spartano <span class="gradient-text">Suplemento</span><br/>
-           Vamos juntos atingir a sua melhor versão
+              Equipe sua loja com<br/>
+              <span class="gradient-text">acessórios Spartano</span>
+              <span class="thin">Marca própria de acessórios de treino e creatina com laudo, pensada para lojas fitness, suplementistas e academias que querem girar estoque com margem.</span>
             </h1>
 
-            <p class="hero-subtitle">
-             <!--Legendas do Titulo-->
-            </p>
-
-            <div class="hero-points">
-              <div class="point">Acessórios para <br/>academia</div>
-              <div class="point">Envio para todo Brasil</div>
-              <div class="point">+ de 20 mil acessórios <br/>Vendidos</div>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="https://cotacao-pj-acessorio.onrender.com">
+                Solicitar cotação PJ
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+              <a class="btn btn-ghost" href="./pages/catalogo.html">Ver catálogo completo</a>
             </div>
 
-            <div class="hero-cta">
-              <a class="btn btn-outline" href="https://cotacao-pj-acessorio.onrender.com">Solicitar cotação PJ</a>
-             <!-- <a class="btn btn-primary" href="./pages/catalogo.html">Ver catálogo</a> -->
+            <div class="hero-trust">
+              <div class="hero-trust-item"><strong>+20 mil</strong><span>acessórios vendidos</span></div>
+              <div class="hero-trust-sep"></div>
+              <div class="hero-trust-item"><strong>5</strong><span>marketplaces ativos</span></div>
+              <div class="hero-trust-sep"></div>
+              <div class="hero-trust-item"><strong>Brasil</strong><span>envio nacional</span></div>
             </div>
 
-            <p class="hero-note">
-             Estamos presentes nas principais plataformas de marketplace do mercado, Mercado Livre, Shopee, Tiktok Shop, Shein, Temu.
+            <p class="hero-scrollhint" id="heroHint">
+              <span>role para ver os produtos</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
             </p>
           </div>
 
-          <div class="hero-right">
-            <div class="hero-card">
-              <h2 class="hero-card-title">Principais Acessórios</h2>
-              <ul class="hero-list">
-                <li>Par de Tala Strap Simples</li>
-                <li>Strap Canelado</li>
-                <li>Munhequeira Elástica</li>
-                <li>Faixa de Joelho</li>
-                <li>Ultra Band</li>
-                <li>Hand Grip</li>
-                <li>Corda de Pular</li>
-                <li>Creatina Spartano</li>
+          <!-- PALCO DE PRODUTOS (carrossel por scroll) -->
+          <div class="hero-products" id="heroProducts">
+            <div class="hp-glow" aria-hidden="true"></div>
+
+            <article class="hp" data-i="0">
+              <div class="hp-media">
+                <img class="hp-img base" src="./imgs/Strap_par_preto_nobg.png" alt="Par de Tala Strap Spartano">
+                <img class="hp-img" src="./imgs/Strap_simples_2_c.png" alt="" aria-hidden="true">
+                <img class="hp-img" src="./imgs/Strap_simples_3_c.png" alt="" aria-hidden="true">
+              </div>
+              <div class="hp-label">
+                <span class="hp-tag">Mais vendido</span>
+                <h2>Par de Tala Strap</h2>
+                <p>100% algodão — firmeza na puxada e conforto no treino de costas.</p>
+              </div>
+            </article>
+
+            <article class="hp" data-i="1">
+              <div class="hp-media">
+                <img class="hp-img base" src="./imgs/faixa_1_c.png" alt="Faixa de Joelho Elástica Spartano">
+                <img class="hp-img" src="./imgs/faixa_2_c.png" alt="" aria-hidden="true">
+                <img class="hp-img" src="./imgs/faixa_3_c.png" alt="" aria-hidden="true">
+                <img class="hp-img" src="./imgs/faixa_4_c.png" alt="" aria-hidden="true">
+                <img class="hp-img" src="./imgs/faixa_de_joelho_nobg_5.png" alt="" aria-hidden="true">
+              </div>
+              <div class="hp-label">
+                <span class="hp-tag">Prevenção</span>
+                <h2>Faixa de Joelho Elástica</h2>
+                <p>Elástico colmeia 8 cm — suporte para agachamento e LPO.</p>
+              </div>
+            </article>
+
+            <article class="hp" data-i="2">
+              <div class="hp-media">
+                <img class="hp-img base" src="./imgs/munhequeira_1_c.png" alt="Munhequeira Elástica Spartano">
+                <img class="hp-img" src="./imgs/munhequeira_2_c.png" alt="" aria-hidden="true">
+              </div>
+              <div class="hp-label">
+                <span class="hp-tag">Pulso firme</span>
+                <h2>Munhequeira Elástica</h2>
+                <p>Estabilidade e proteção de punho para empurrada e supino.</p>
+              </div>
+            </article>
+
+            <article class="hp" data-i="3">
+              <div class="hp-media">
+                <img class="hp-img base" src="./imgs/miniband_1_c.png" alt="Mini Band Elástica Spartano">
+              </div>
+              <div class="hp-label">
+                <span class="hp-tag">Funcional</span>
+                <h2>Mini Band</h2>
+                <p>Elástico de resistência para ativação e treino em qualquer lugar.</p>
+              </div>
+            </article>
+
+            <!-- Setas (só no mobile) -->
+            <button type="button" class="hp-arrow hp-arrow-prev" id="hpPrev" aria-label="Produto anterior">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
+            </button>
+            <button type="button" class="hp-arrow hp-arrow-next" id="hpNext" aria-label="Próximo produto">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+
+          <!-- Trilho de navegação do carrossel -->
+          <div class="hero-rail" id="heroRail" aria-hidden="true">
+            <button type="button" class="is-active" data-dot="0"><span></span>Strap</button>
+            <button type="button" data-dot="1"><span></span>Faixa de joelho</button>
+            <button type="button" data-dot="2"><span></span>Munhequeira</button>
+            <button type="button" data-dot="3"><span></span>Mini band</button>
+          </div>
+
+          <!-- CTA persistente durante o carrossel -->
+          <a class="hero-persist-cta btn btn-primary" id="heroPersistCta" href="https://cotacao-pj-acessorio.onrender.com">
+            Solicitar cotação PJ
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STATS ================= -->
+    <section class="stats">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat" data-reveal><div class="stat-num">+20.000</div><div class="stat-label">acessórios vendidos</div></div>
+          <div class="stat" data-reveal data-reveal-delay="1"><div class="stat-num">R$ 100</div><div class="stat-label">pedido mínimo no atacado</div></div>
+          <div class="stat" data-reveal data-reveal-delay="2"><div class="stat-num">2023</div><div class="stat-label">marca própria desde</div></div>
+          <div class="stat" data-reveal data-reveal-delay="3"><div class="stat-num">5★</div><div class="stat-label">reputação nos marketplaces</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MARKETPLACES ================= -->
+    <section class="logos">
+      <div class="container">
+        <p class="logos-label">Já vendemos onde seu cliente compra</p>
+        <div class="logos-row" data-reveal>
+          <img src="./imgs/mercado_livre_logo.png" alt="Mercado Livre">
+          <img src="./imgs/shopee_logo.jpg" alt="Shopee">
+          <img src="./imgs/tiktokShop_logo.jpg" alt="TikTok Shop">
+          <img src="./imgs/shein_logo.jpg" alt="Shein">
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PRODUTOS EM DESTAQUE ================= -->
+    <section class="section">
+      <div class="container">
+        <div class="featured-head">
+          <div class="section-head" style="margin-bottom:0">
+            <span class="eyebrow" data-reveal>Mix de giro rápido</span>
+            <h2 class="section-title" data-reveal>Produtos que<br/>saem do balcão</h2>
+          </div>
+          <a class="btn btn-outline" href="./pages/catalogo.html" data-reveal data-reveal-delay="1">Ver catálogo completo</a>
+        </div>
+
+        <div class="featured-grid">
+          <article class="prod" data-reveal>
+            <div class="prod-media">
+              <span class="prod-chip">Puxada</span>
+              <img src="./imgs/Strap_par_preto.jpg" alt="Par de Tala Strap Spartano">
+            </div>
+            <div class="prod-body">
+              <h3>Par de Tala Strap</h3>
+              <p>100% algodão, firmeza na puxada e conforto no treino de costas.</p>
+              <a class="prod-link" href="./pages/catalogo.html">Ver no catálogo
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </article>
+
+          <article class="prod" data-reveal data-reveal-delay="1">
+            <div class="prod-media">
+              <span class="prod-chip">Conforto</span>
+              <img src="./imgs/munhequeiraSpartano.png" alt="Par de Munhequeira Elástica Spartano">
+            </div>
+            <div class="prod-body">
+              <h3>Munhequeira Elástica</h3>
+              <p>Estabilidade e proteção de punho para empurrada e supino.</p>
+              <a class="prod-link" href="./pages/catalogo.html">Ver no catálogo
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </article>
+
+          <article class="prod" data-reveal data-reveal-delay="2">
+            <div class="prod-media">
+              <span class="prod-chip">Prevenção</span>
+              <img src="./imgs/faixa_de_joelho_elastica_spartano.webp" alt="Par de Faixa de Joelho Elástica Spartano">
+            </div>
+            <div class="prod-body">
+              <h3>Faixa de Joelho</h3>
+              <p>Elástico colmeia 8 cm — suporte para agachamento e LPO.</p>
+              <a class="prod-link" href="./pages/catalogo.html">Ver no catálogo
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </article>
+
+          <article class="prod" data-reveal data-reveal-delay="3">
+            <div class="prod-media">
+              <span class="prod-chip">Antebraço</span>
+              <img src="./imgs/hand-grip-3.png" alt="Hand Grip ajustável Spartano">
+            </div>
+            <div class="prod-body">
+              <h3>Hand Grip Ajustável</h3>
+              <p>Resistência de 5 a 60 kg — treino de pegada e antebraço que vende sozinho.</p>
+              <a class="prod-link" href="./pages/catalogo.html">Ver no catálogo
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </article>
+        </div>
+
+        <div class="featured-foot" data-reveal>
+          <a class="btn btn-primary" href="https://cotacao-pj-acessorio.onrender.com">Montar meu pedido no atacado</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= QUEM SOMOS ================= -->
+    <section id="quemSomosNos" class="section alt">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-lead">
+            <span class="eyebrow" data-reveal>Quem somos</span>
+            <p class="big" data-reveal>Uma empresa criada por quem vive a musculação — não por quem só quer vender suplemento.</p>
+            <p data-reveal>Fundada em 2023 por 5 apaixonados por treino e vida saudável, a Spartano nasceu para educar os <strong>Spartanos</strong> — como chamamos nossos clientes — a escolherem o que realmente precisam de acordo com seus objetivos, sem empurrar produto só para lucrar mais.</p>
+            <p data-reveal>Priorizamos segurança e conforto em cada peça, porque treinar bem é treinar protegido. E levamos a mesma clareza para o atacado: condições honestas para o lojista crescer junto.</p>
+            <p class="about-signature" data-reveal>Vamos juntos construir a sua melhor versão.</p>
+          </div>
+
+          <div class="pillars">
+            <div class="pillar" data-reveal data-reveal-delay="1">
+              <div class="pillar-num">01</div>
+              <div>
+                <h3>Suplementação consciente</h3>
+                <p>Orientamos sobre treino e nutrição para resultados reais com o melhor custo-benefício. Sem enrolação e sem promessas falsas.</p>
+              </div>
+            </div>
+            <div class="pillar" data-reveal data-reveal-delay="2">
+              <div class="pillar-num">02</div>
+              <div>
+                <h3>Acessórios premium de marca própria</h3>
+                <p>Mais de 20 mil unidades vendidas. Cada peça é pensada para segurança e conforto do atleta — e para girar bem na sua loja.</p>
+              </div>
+            </div>
+            <div class="pillar" data-reveal data-reveal-delay="3">
+              <div class="pillar-num">03</div>
+              <div>
+                <h3>Creatina com laudo</h3>
+                <p>Monohidratada 100% pura, testada e laudada pela CooperNutri. Um item de alta procura e confiança no balcão.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DIFERENCIAIS (ATACADO) ================= -->
+    <section id="diferenciais" class="section dark">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow" data-reveal>Por que revender Spartano</span>
+          <h2 class="section-title" data-reveal>Feito para o lojista lucrar</h2>
+          <p class="section-intro" data-reveal>Condições pensadas para quem compra para revender — do pequeno pedido ao reposição recorrente.</p>
+        </div>
+
+        <div class="reasons-grid">
+          <div class="reason" data-reveal>
+            <div class="reason-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </div>
+            <h3>Margem que respira</h3>
+            <p>Preço de atacado com pedido mínimo de apenas R$ 100 — ideal para testar o mix sem travar o caixa.</p>
+          </div>
+          <div class="reason" data-reveal data-reveal-delay="1">
+            <div class="reason-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            </div>
+            <h3>Marca própria validada</h3>
+            <p>Produtos já aprovados por +20 mil clientes nos principais marketplaces. Você revende o que o mercado já comprou.</p>
+          </div>
+          <div class="reason" data-reveal data-reveal-delay="2">
+            <div class="reason-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7zM5.5 18.5a2 2 0 1 0 0 .01M18.5 18.5a2 2 0 1 0 0 .01"/></svg>
+            </div>
+            <h3>Envio para todo o Brasil</h3>
+            <p>Logística nacional e retorno em horário comercial. Reposição ágil para a sua prateleira nunca ficar vazia.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= POLÍTICAS (ACORDEÃO) ================= -->
+    <section id="politcTrocaDev" class="section">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow" data-reveal>Transparência</span>
+          <h2 class="section-title" data-reveal>Trocas e devoluções</h2>
+          <p class="section-intro" data-reveal>Condições claras conforme o Código de Defesa do Consumidor (Lei 8.078/1990).</p>
+        </div>
+
+        <div class="accordion" data-reveal>
+          <div class="acc-item">
+            <button class="acc-head" type="button">Direito de arrependimento (7 dias) <span class="acc-ico"></span></button>
+            <div class="acc-body"><div class="acc-body-inner">
+              <p>Você tem <strong>7 dias corridos</strong> para desistir da compra a partir do recebimento, sem precisar justificar.</p>
+              <ul>
+                <li>Contate-nos por WhatsApp ou e-mail informando o número do pedido;</li>
+                <li>Envie o produto na embalagem original, sem uso, com acessórios e etiquetas;</li>
+                <li>Devolução por conta do cliente (exceto erro nosso).</li>
               </ul>
-            <a class="btn btn-primary hero-card-btn" href="./pages/catalogo.html">Acessar Catálogo</a>
-              <p class="hero-card-mini">Retorno em horário comercial.</p>
-            </div>
+              <p>Após análise: reembolso total (incluindo frete de ida, se aplicável) ou troca por outro produto de mesmo valor.</p>
+            </div></div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-head" type="button">Troca por defeito ou erro de envio (30 dias) <span class="acc-ico"></span></button>
+            <div class="acc-body"><div class="acc-body-inner">
+              <p><strong>Prazo:</strong> 30 dias corridos a partir do recebimento. Casos cobertos:</p>
+              <ul>
+                <li>Produto danificado ou com defeito de fabricação;</li>
+                <li>Erro de envio (produto diferente do solicitado);</li>
+                <li>Problema no transporte (quebrado na entrega).</li>
+              </ul>
+              <p><strong>Frete:</strong> gratuito em ambas as direções (nós enviamos o rótulo).</p>
+            </div></div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-head" type="button">Troca por tamanho/cor — só acessórios (7 dias) <span class="acc-ico"></span></button>
+            <div class="acc-body"><div class="acc-body-inner">
+              <p><strong>Prazo:</strong> 7 dias corridos. O produto deve estar sem uso e com embalagem original. Troca por outro tamanho/cor disponível; frete de devolução por conta do cliente.</p>
+            </div></div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-head" type="button">O que não pode ser trocado/devolvido <span class="acc-ico"></span></button>
+            <div class="acc-body"><div class="acc-body-inner">
+              <ul>
+                <li>Suplementos abertos ou com lacre violado (questões sanitárias);</li>
+                <li>Produtos usados ou com sinais de uso;</li>
+                <li>Itens personalizados;</li>
+                <li>Higiene pessoal (joelheiras, munhequeiras usadas).</li>
+              </ul>
+            </div></div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-head" type="button">Como solicitar e prazos de reembolso <span class="acc-ico"></span></button>
+            <div class="acc-body"><div class="acc-body-inner">
+              <p>Entre em contato dentro do prazo pelo <strong>WhatsApp (11) 98745-9283</strong> ou <strong>spartano.suplementos.oficial@gmail.com</strong> informando: número do pedido, motivo e fotos (se defeito). Aprovação geralmente em 24h.</p>
+              <p><strong>Reembolso:</strong> PIX em 2 dias úteis · Cartão em até 2 faturas · Boleto em 5 dias úteis após a compensação.</p>
+            </div></div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-head" type="button">Atendimento PJ (atacado) <span class="acc-ico"></span></button>
+            <div class="acc-body"><div class="acc-body-inner">
+              <p>Para compras no atacado, as condições são informadas na cotação aprovada. Em geral: prazo reduzido (5–7 dias) e análise caso a caso. Qualquer dúvida, fale com a gente — nossa equipe está pronta para ajudar.</p>
+            </div></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Para quem é -->
-    <section id="quemSomosNos" class="section light">
+    <!-- ================= CONTATO ================= -->
+    <section id="contato" class="section alt">
       <div class="container">
-        <h2 class="section-title">Quem Somos nós</h2>
-
-        <p class="textHome">Spartano Suplementos
-Fundada em 2023 por 5 apaixonados por musculação e vida saudável
-
-Somos uma empresa diferente. Criada por quem vive a musculação, não por quem só quer vender suplementos. <br/>
-
-Nossa missão é educar os Spartanos — assim chamamos nossos clientes — para que escolham o que realmente precisam, de acordo com seus objetivos,
-e não o que a loja quer empurrar para lucrar mais.<br/><br/>
-
-Duas frentes que nos definem:<br/><br/>
-
-1. Suplementação Consciente
-Ensinamos sobre treino e nutrição para você atingir resultados reais com o melhor custo-benefício. Sem enrolação, sem promessas falsas.
-<br/><br/>
-2. Acessórios próprios Premium e mais de 20 mil unidades vendidas. Priorizamos segurança e conforto em cada peça. 
-Porque treinar bem é treinar protegido. 
-
-Vamos juntos construir a sua melhor versão.
-        </p>
-
-        <div class="cards-3">
-          <div class="info-card">
-            <h3>Suplementos</h3>
-            <p>Conheça nossa Creatina. Testada e Laudada pela CooperNutri, 100% Pura.</p>
-          </div>
-          <div class="info-card">
-            <h3>Acessórios</h3>
-            <p>Acessórios para academia para treinar com mais conforto e segurança.</p>
-          </div>
-          <div class="info-card">
-            <h3>Vendas PJ</h3>
-            <p>Melhor preço em atacado, pedido minimo R$100,00.</p>
-          </div>
+        <div class="section-head" >
+          <span class="eyebrow" data-reveal>Fale com a Spartano</span>
+          <h2 class="section-title" data-reveal>Vamos fechar seu pedido</h2>
+          <p class="section-intro" data-reveal>Retorno em horário comercial. Escolha o canal que preferir.</p>
         </div>
-      </div>
-    </section>
-<!---Politicas de trocas e devoluções -->
 
-     <section id="politcTrocaDev" class="section light">
-      <div class="container">
-        <h2 class="section-title">Politicas de trocas e devoluções</h2>
+        <div class="contact-grid">
+          <div class="contact-info" data-reveal>
+            <h3>Canais diretos</h3>
+            <p class="sub">Seg–Sex 8h às 18h · Sáb 9h às 13h</p>
 
-        <p class="textHome">Na Spartano Suplementos, queremos que você fique 100% satisfeito com sua compra. Por isso,
-           oferecemos condições claras e transparentes para trocas e devoluções, de acordo com o Código de Defesa do 
-           Consumidor (Lei 8.078/1990). <br/>
-<br/>
-1. Direito de Arrependimento (7 dias)
-Você tem 7 dias corridos para desistir da compra, contados a partir do recebimento do produto, sem precisar justificar o motivo.<br/>
-
-Como proceder:
-
-Entre em contato via WhatsApp ou e-mail informando o número do pedido
-
-Envie os produtos em sua embalagem original, sem uso, com todos os acessórios e etiquetas
-
-Devolução por conta do cliente (exceto erro nosso)
-
-Após análise, você recebe:
-
-Reembolso total (incluindo frete de ida, se aplicável)
-
-Ou troca por outro produto de mesmo valor
-<br/><br/>
-2. Trocas por Defeito ou Erro de Envio
-Prazo: 30 dias corridos a partir do recebimento
-
-Casos cobertos:
-
-Produto danificado ou com defeito de fabricação
-
-Erro de envio (produto diferente do solicitado)
-
-Problema no transporte (quebrado na entrega)
-
-Frete: Gratuito em ambas as direções (nós enviamos rótulo)
-<br/><br/>
-3. Trocas por Tamanho/Cor (apenas acessórios)
-Prazo: 7 dias corridos
-
-Condições:
-
-Produto deve estar sem uso, com embalagem original
-
-Troca por outro tamanho/cor disponível
-
-Frete de devolução por conta do cliente
-<br/><br/>
-4. Produtos que NÃO podem ser trocados/devolvidos
-Suplementos abertos ou com lacre violado (questões sanitárias)
-
-Produtos usados ou com sinais de uso
-
-Itens personalizados
-
-Higiene pessoal (joelheiras, munhequeiras usadas)
-<br/><br/>
-5. Como solicitar Troca/Devolução
-Entre em contato em até o prazo estipulado:
- WhatsApp: (11) 98745-9283 <br/>
-E-mail: spartano.suplementos.oficial@gmail.com <br/>
-<br/>
-Informe:
-<br/>
-Número do pedido, Motivo da troca/devolução, Fotos do produto (se defeito), Aguarde aprovação (geralmente em 24h).
-<br/>
-Siga as instruções de envio que enviaremos
-<br/>
-6. Prazo de Reembolso
-PIX: 2 dias úteis
-<br/>
-Cartão: 2 faturas (conforme administradora)
-<br/>
-Boleto: 5 dias úteis após compensação da devolução
-<br/>
-7. Atendimento PJ (Atacado)
-Para compras no atacado, as condições são informadas na cotação aprovada. Geralmente:
-<br/>
-Prazo reduzido (5-7 dias)
-<br/>
-Análise caso a caso<br/>
-
-8. Dúvidas?
-Qualquer dúvida entre em contato conosco.<br/> Nossa equipe está pronta para ajudar!
-
-
-        </p>
-        <!--
-        <div class="cards-3">
-          <div class="info-card">
-            <h3>Suplementos</h3>
-            <p>Conheça nossa Creatina. Testada e Laudada pela CooperNutri, 100% Pura.</p>
-          </div>
-          <div class="info-card">
-            <h3>Acessórios</h3>
-            <p>Acessórios para academia para treinar com mais conforto e segurança.</p>
-          </div>
-          <div class="info-card">
-            <h3>Vendas PJ</h3>
-            <p>Melhor preço em atacado, pedido minimo R$100,00.</p>
-          </div>
-        </div>
-      </div>-->
-    </section>
-
-    <!-- Como funciona -->
-    <section id="contato" class="section">
-  <div class="container-contato">
-    <h2 class="section-title">Contato</h2>
-    <p></p>
-
-    <div class="contato-hero-grid">
-      <!-- Card principal -->
-      <div class="hero-right">
-        <div class="hero-card contato-card">
-          <h2 class="hero-card-title"> Retorno em horário comercial</h2>
-          
-          <!-- Cards menores -->
-          <div class="contato-cards">
-            <div class="contato-card-item">
-              <h3>E-mail</h3>
-              <p><a href="mailto:spartano.suplementos.oficial@gmail.com">spartano.suplementos.oficial@gmail.com</a></p>
-            </div>
-
-            <div class="contato-card-item">
-              <h3>WhatsApp</h3>
-              <p>(11) 98745-9283</p>
-              <a href="https://wa.me/5511987459283" class="btn btn-primary btn-small" target="_blank">Falar agora</a>
-            </div>
-
-            <div class="contato-card-item">
-              <h3>Onde estamos</h3>
-              <p>São Paulo, SP<br><small>Enviamos para todo Brasil</small></p>
-            </div>
-
-            <div class="contato-card-item">
-              <h3>Atendimento</h3>
-              <p>Seg-Sex: 8h às 18h<br><small>Sáb: 9h às 13h</small></p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Formulário -->
-      <div class="form-hero">
-        <div class="form-card">
-          <h3>📝 Ou envie sua mensagem</h3>
-          
-          <form id="cotacaoForm"
-            action="https://formspree.io/f/mkokkvbv"
-            method="POST">
-            <div class="form-group">
-              <input type="text" name="nome" placeholder="Nome / Loja *" required>
-            </div>
-            
-            <div class="form-row">
-              <div class="form-group">
-                <input type="email" name="email" placeholder="E-mail *" required>
+            <div class="contact-list">
+              <div class="contact-row">
+                <div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></div>
+                <div><div class="ck">E-mail</div><div class="cv"><a href="mailto:spartano.suplementos.oficial@gmail.com">spartano.suplementos.oficial@gmail.com</a></div></div>
               </div>
-              <div class="form-group">
-                <input type="tel" name="telefone" placeholder="Telefone">
+              <div class="contact-row">
+                <div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15.46v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 3.11 1h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L7.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 21 15.46z"/></svg></div>
+                <div><div class="ck">WhatsApp</div><div class="cv">(11) 98745-9283</div></div>
+              </div>
+              <div class="contact-row">
+                <div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+                <div><div class="ck">Onde estamos</div><div class="cv">São Paulo, SP <small>— enviamos para todo o Brasil</small></div></div>
               </div>
             </div>
-            
-            <div class="form-group full">
-              <textarea name="mensagem" rows="4" placeholder="Sua mensagem... (ex: orçamento de 50 talas strap)" required></textarea>
-            </div>
-            
-            <button type="submit" class="btn btn-primary">Enviar Mensagem</button>
-          </form>
+
+            <a href="https://wa.me/5511987459283" class="btn btn-primary contact-wa" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.8 14.03c-.25.7-1.45 1.33-2 1.41-.52.08-1.16.11-1.87-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.9-4.28-5.05-4.48-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.17 1.03-2.47.27-.3.59-.37.79-.37.2 0 .39.002.56.01.18.008.42-.07.66.5.25.58.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.6.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.3 2.36 1.45.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.66-.15.27.1 1.71.8 2.01.95.3.15.5.22.57.35.08.12.08.72-.17 1.42z"/></svg>
+              Falar agora no WhatsApp
+            </a>
+          </div>
+
+          <div class="contact-form" data-reveal data-reveal-delay="1">
+            <h3>Envie sua mensagem</h3>
+            <p class="sub">Conte o que precisa — ex.: orçamento de 50 pares de tala strap.</p>
+
+            <form id="cotacaoForm" action="https://formspree.io/f/mkokkvbv" method="POST">
+              <div class="form-group">
+                <label for="nome">Nome / Loja *</label>
+                <input id="nome" type="text" name="nome" placeholder="Sua loja ou seu nome" required>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="email">E-mail *</label>
+                  <input id="email" type="email" name="email" placeholder="voce@email.com" required>
+                </div>
+                <div class="form-group">
+                  <label for="telefone">Telefone</label>
+                  <input id="telefone" type="tel" name="telefone" placeholder="(11) 90000-0000">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="mensagem">Mensagem *</label>
+                <textarea id="mensagem" name="mensagem" rows="4" placeholder="Ex.: orçamento de 50 talas strap + 30 munhequeiras." required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary">Enviar mensagem</button>
+            </form>
+          </div>
         </div>
       </div>
-    </div>
-  </div>
-</section>
+    </section>
 
+    <!-- ================= CTA FINAL ================= -->
+    <section class="cta-band">
+      <div class="container">
+        <div data-reveal>
+          <h2>Pronto para abastecer <span>sua loja</span>?</h2>
+          <p>Monte sua cotação online em minutos. Pedido mínimo de R$ 100 e atendimento direto com quem entende de treino.</p>
+        </div>
+        <div class="cta-band-actions" data-reveal data-reveal-delay="1">
+          <a class="btn btn-primary" href="https://cotacao-pj-acessorio.onrender.com">Solicitar cotação PJ</a>
+          <a class="btn btn-ghost" href="https://wa.me/5511987459283" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
     <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="./imgs/spartano_suplementos.png" alt="Spartano Suplementos">
+          <p>Marca própria de acessórios de treino e creatina com laudo. Atacado para lojas fitness, suplementistas e academias de todo o Brasil.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navegação</h4>
+          <ul>
+            <li><a href="index.html">Início</a></li>
+            <li><a href="./pages/catalogo.html">Catálogo</a></li>
+            <li><a href="#quemSomosNos">Sobre nós</a></li>
+            <li><a href="#diferenciais">Atacado</a></li>
+            <li><a href="#politcTrocaDev">Trocas e devoluções</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Atacado PJ</h4>
+          <ul>
+            <li><a href="https://cotacao-pj-acessorio.onrender.com">Solicitar cotação</a></li>
+            <li><a href="https://wa.me/5511987459283" target="_blank" rel="noopener">WhatsApp (11) 98745-9283</a></li>
+            <li><a href="mailto:spartano.suplementos.oficial@gmail.com">E-mail comercial</a></li>
+          </ul>
+        </div>
+      </div>
       <div class="footer-bottom">
-        <p>© 2026 Spartano. Todos os direitos reservados.</p>
-        <p>Contato: spartano.suplementos.oficial@gmail.com</p>
+        <p>© 2026 Spartano Suplementos. Todos os direitos reservados.</p>
+        <p>São Paulo, SP · Enviamos para todo o Brasil</p>
       </div>
     </div>
   </footer>
